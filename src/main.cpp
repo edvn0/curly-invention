@@ -1,9 +1,11 @@
 #include "calc/compiler.hpp"
 #include "calc/fold.hpp"
+#include "calc/jit.hpp"
 #include "calc/lexer.hpp"
 #include "calc/parser.hpp"
 #include "calc/print_ast.hpp"
 #include "calc/vm.hpp"
+
 #include <array>
 #include <iostream>
 #include <memory_resource>
@@ -32,6 +34,7 @@ main() -> int
   std::pmr::memory_resource* r = &arena;
 
   calc::Vm vm{ r };
+  calc::Jit jit{ r };
   std::string line;
   while (std::getline(std::cin, line)) {
     try {
@@ -41,6 +44,7 @@ main() -> int
       calc::print_ast(ast);
       calc::CompileCtx cc{ r };
       calc::compile(cc, ast);
+      jit.compile(cc.out, 128);
       double res = vm.run(cc.out);
       std::cout.setf(std::ios::fmtflags(0), std::ios::floatfield);
       std::cout << "=> " << res << "\n";

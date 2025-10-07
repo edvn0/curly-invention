@@ -20,12 +20,12 @@ print_ast(Ast const& n, std::uint32_t depth = 0) -> void
       } else if constexpr (std::is_same_v<T, VariableNode>) {
         indent();
         std::cout << "Var(" << node.name << ")\n";
-      } else if constexpr (std::is_same_v<T, std::unique_ptr<UnaryNode>>) {
+      } else if constexpr (std::is_same_v<T, UPtr<UnaryNode>>) {
         auto k = node->op;
         indent();
         std::cout << "Unary(" << (k == TokenKind::minus ? '-' : '+') << ")\n";
         print_ast(node->rhs, depth + 1);
-      } else if constexpr (std::is_same_v<T, std::unique_ptr<BinaryNode>>) {
+      } else if constexpr (std::is_same_v<T, UPtr<BinaryNode>>) {
         char c = '?';
         switch (node->op) {
           case TokenKind::plus:
@@ -50,7 +50,7 @@ print_ast(Ast const& n, std::uint32_t depth = 0) -> void
         std::cout << "Binary(" << c << ")\n";
         print_ast(node->lhs, depth + 1);
         print_ast(node->rhs, depth + 1);
-      } else if constexpr (std::is_same_v<T, std::unique_ptr<AssignNode>>) {
+      } else if constexpr (std::is_same_v<T, UPtr<AssignNode>>) {
         indent();
         std::cout << "Assign(" << node->name << ")\n";
         print_ast(node->rhs, depth + 1);

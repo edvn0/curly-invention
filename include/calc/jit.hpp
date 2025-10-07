@@ -20,12 +20,10 @@ struct Jit
   explicit Jit(std::pmr::memory_resource* r = std::pmr::get_default_resource());
   ~Jit();
 
-  auto compile(Bytecode const& bc,
-               double (*pow_ptr)(double, double) = nullptr,
-               std::size_t stack_slots = 64) -> JitBlock;
+  auto compile(Bytecode const& bc, std::size_t stack_slots = 64) -> JitBlock;
 
 private:
-  std::pmr::memory_resource* r_;
+  std::pmr::memory_resource* memory_resource;
 };
 
 } // namespace calc

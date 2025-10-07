@@ -1,3 +1,4 @@
+#include "calc/ast.hpp"
 #include "calc/compiler.hpp"
 #include "calc/fold.hpp"
 #include "calc/lexer.hpp"

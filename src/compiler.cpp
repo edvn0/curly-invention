@@ -3,6 +3,9 @@
 
 namespace calc {
 
+template<class>
+inline constexpr bool always_false_v = false;
+
 auto
 CompileCtx::name_index(std::string const& s) -> std::int32_t
 {
@@ -37,11 +40,11 @@ compile(CompileCtx& c, Ast const& n) -> void
         c.emit(Op::push_const, c.const_index(node.value));
       } else if constexpr (std::is_same_v<T, VariableNode>) {
         c.emit(Op::load, c.name_index(node.name));
-      } else if constexpr (std::is_same_v<T, std::unique_ptr<UnaryNode>>) {
+      } else if constexpr (std::is_same_v<T, UPtr<UnaryNode>>) {
         compile(c, node->rhs);
         if (node->op == TokenKind::minus)
           c.emit(Op::neg);
-      } else if constexpr (std::is_same_v<T, std::unique_ptr<BinaryNode>>) {
+      } else if constexpr (std::is_same_v<T, UPtr<BinaryNode>>) {
         compile(c, node->lhs);
         compile(c, node->rhs);
         switch (node->op) {
@@ -63,9 +66,11 @@ compile(CompileCtx& c, Ast const& n) -> void
           default:
             throw std::runtime_error("bad op");
         }
-      } else if constexpr (std::is_same_v<T, std::unique_ptr<AssignNode>>) {
+      } else if constexpr (std::is_same_v<T, UPtr<AssignNode>>) {
         compile(c, node->rhs);
         c.emit(Op::store, c.name_index(node->name));
+      } else {
+        static_assert(always_false_v<T>, "non-exhaustive visitor!");
       }
     },
     n);

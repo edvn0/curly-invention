@@ -3,6 +3,9 @@
 
 namespace calc {
 
+template<class>
+inline constexpr bool always_false_v = false;
+
 auto
 fold_constants(Ast const& n) -> Ast
 {
@@ -14,7 +17,7 @@ fold_constants(Ast const& n) -> Ast
         return node;
       } else if constexpr (std::is_same_v<T, VariableNode>) {
         return node;
-      } else if constexpr (std::is_same_v<T, std::unique_ptr<UnaryNode>>) {
+      } else if constexpr (std::is_same_v<T, UPtr<UnaryNode>>) {
         Ast fr = fold_constants(node->rhs);
         if (auto num = std::get_if<NumberNode>(&fr)) {
           double v = num->value;
@@ -23,9 +26,8 @@ fold_constants(Ast const& n) -> Ast
           if (node->op == TokenKind::plus)
             return NumberNode{ +v };
         }
-        return std::make_unique<UnaryNode>(
-          UnaryNode{ node->op, std::move(fr) });
-      } else if constexpr (std::is_same_v<T, std::unique_ptr<BinaryNode>>) {
+        return make_uptr<UnaryNode>(node->op, std::move(fr));
+      } else if constexpr (std::is_same_v<T, UPtr<BinaryNode>>) {
         Ast fl = fold_constants(node->lhs);
         Ast fr = fold_constants(node->rhs);
         if (auto a = std::get_if<NumberNode>(&fl)) {
@@ -47,12 +49,13 @@ fold_constants(Ast const& n) -> Ast
             }
           }
         }
-        return std::make_unique<BinaryNode>(
-          BinaryNode{ node->op, std::move(fl), std::move(fr) });
-      } else if constexpr (std::is_same_v<T, std::unique_ptr<AssignNode>>) {
+        return make_uptr<BinaryNode>(node->op, std::move(fl), std::move(fr));
+      } else if constexpr (std::is_same_v<T, UPtr<AssignNode>>) {
         Ast fr = fold_constants(node->rhs);
-        return std::make_unique<AssignNode>(
-          AssignNode{ node->name, std::move(fr) });
+        return make_uptr<AssignNode>(node->name, std::move(fr));
+      } else {
+        return Ast{};
+        // static_assert(always_false_v<T>, "non-exhaustive visitor!");
       }
     },
     n);

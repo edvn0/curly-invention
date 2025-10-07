@@ -1,3 +1,4 @@
+#include "calc/ast.hpp"
 #include "calc/compiler.hpp"
 #include "calc/fold.hpp"
 #include "calc/jit.hpp"
@@ -24,7 +25,7 @@ compile_jit(std::string const& s,
   CompileCtx cc{ r };
   compile(cc, ast);
   vars_out.assign(cc.out.names.size(), 0.0);
-  block_out = jit.compile(cc.out, &std::pow, 128);
+  block_out = jit.compile(cc.out, 128);
   cc_out = std::move(cc);
 }
 

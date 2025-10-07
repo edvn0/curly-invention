@@ -69,7 +69,7 @@ TEST_CASE("fold_preserves_structure_with_variables")
   auto ast = parse_to_ast("x + (1+2)");
   auto folded = calc::fold_constants(ast);
   REQUIRE(!std::holds_alternative<NumberNode>(folded));
-  auto* bin = std::get_if<std::unique_ptr<BinaryNode>>(&folded);
+  auto* bin = std::get_if<calc::UPtr<BinaryNode>>(&folded);
   REQUIRE(bin);
   REQUIRE(*bin);
   auto* rnum = std::get_if<NumberNode>(&(*bin)->rhs);

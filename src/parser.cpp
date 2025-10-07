@@ -162,8 +162,7 @@ struct PrattParserBase
               depth);
 #endif
         Ast rhs = parse_expression(next_bp, depth + 1);
-        lhs =
-          std::make_unique<AssignNode>(AssignNode{ v->name, std::move(rhs) });
+        lhs = make_uptr<AssignNode>(v->name, std::move(rhs));
         continue;
       }
 
@@ -176,8 +175,7 @@ struct PrattParserBase
             depth);
 #endif
       Ast rhs = parse_expression(rhs_bp, depth + 1);
-      lhs = std::make_unique<BinaryNode>(
-        BinaryNode{ op, std::move(lhs), std::move(rhs) });
+      lhs = make_uptr<BinaryNode>(op, std::move(lhs), std::move(rhs));
     }
 #if CALC_TRACE_PARSE
     trace("exit parse_expression", depth);
@@ -249,11 +247,9 @@ struct ArithmeticParser final : PrattParserBase<ArithmeticParser>
       case TokenKind::ident:
         return VariableNode{ t.text };
       case TokenKind::plus:
-        return std::make_unique<UnaryNode>(
-          UnaryNode{ t.kind, Base::parse_expression(40, depth) });
+        return make_uptr<UnaryNode>(t.kind, Base::parse_expression(40, depth));
       case TokenKind::minus:
-        return std::make_unique<UnaryNode>(
-          UnaryNode{ t.kind, Base::parse_expression(40, depth) });
+        return make_uptr<UnaryNode>(t.kind, Base::parse_expression(40, depth));
       case TokenKind::lparen: {
         Ast e = Base::parse_expression(0, depth);
         Base::consume(TokenKind::rparen);
