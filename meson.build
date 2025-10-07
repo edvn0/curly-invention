@@ -22,5 +22,7 @@ install_headers(
   'include/calc/parser.hpp',
   'include/calc/print_ast.hpp',
   'include/calc/token.hpp',
+  'include/calc/jit.hpp',
+  'include/calc/jit_verify.hpp',
   subdir: 'calc',
 )

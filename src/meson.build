@@ -6,6 +6,8 @@ lib = static_library('calc_lib',
     'compiler.cpp',
     'vm.cpp',
     'print_ast.cpp',
+    'jit.cpp',
+    'jit_verify.cpp'
   ],
   include_directories: inc,
   install: true

@@ -4,6 +4,7 @@ tests = [
     'test_vm.cpp',
     'test_parser_and_fold.cpp',
     'test_basic.cpp',
+    'test_jit.cpp'
 ]
 
 foreach src : tests

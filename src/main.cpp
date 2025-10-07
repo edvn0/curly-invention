@@ -4,15 +4,31 @@
 #include "calc/parser.hpp"
 #include "calc/print_ast.hpp"
 #include "calc/vm.hpp"
+#include <array>
 #include <iostream>
 #include <memory_resource>
 #include <span>
 
+namespace {
+template<std::ranges::contiguous_range R>
+auto
+create_monotonic_from_contiguous_buffer(R&& buf)
+  -> std::pmr::monotonic_buffer_resource
+{
+  auto span = std::span(buf);
+  if (span.data() == nullptr || span.size_bytes() == 0) {
+    throw std::invalid_argument("buffer must not be empty");
+  }
+  return std::pmr::monotonic_buffer_resource{ span.data(), span.size_bytes() };
+}
+}
+
 auto
 main() -> int
 {
-  std::byte buf[1 << 16];
-  std::pmr::monotonic_buffer_resource arena{ buf, sizeof(buf) };
+  std::array<std::byte, 1 << 16> buf{};
+  std::pmr::monotonic_buffer_resource arena =
+    create_monotonic_from_contiguous_buffer(buf);
   std::pmr::memory_resource* r = &arena;
 
   calc::Vm vm{ r };
