@@ -1,4 +1,5 @@
-lib = static_library('calc_lib',
+lib = static_library(
+  'calc_lib',
   sources: [
     'lexer.cpp',
     'parser.cpp',
@@ -7,16 +8,18 @@ lib = static_library('calc_lib',
     'vm.cpp',
     'print_ast.cpp',
     'jit.cpp',
-    'jit_verify.cpp'
+    'jit_verify.cpp',
   ],
   include_directories: inc,
-  install: true
+  dependencies: deps,
+  install: true,
 )
 
-executable('calc',
+executable(
+  'calc',
   sources: ['main.cpp'],
   link_with: lib,
   include_directories: inc,
-  install: true
+  dependencies: deps,
+  install: true,
 )
-

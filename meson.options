@@ -1,0 +1,7 @@
+option(
+  'platform',
+  type: 'combo',
+  choices: ['auto', 'windows', 'linux', 'wsl'],
+  value: 'auto',
+  description: 'Select target OS for the JIT: auto/windows/linux/wsl',
+)

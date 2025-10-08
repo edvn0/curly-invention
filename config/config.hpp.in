@@ -1,0 +1,6 @@
+#pragma once
+
+// 0/1 integers for easy #if checks
+#define JIT_PLATFORM_WINDOWS @JIT_PLATFORM_WINDOWS@
+#define JIT_PLATFORM_LINUX   @JIT_PLATFORM_LINUX@
+#define JIT_PLATFORM_WSL     @JIT_PLATFORM_WSL@
